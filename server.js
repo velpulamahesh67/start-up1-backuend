@@ -116,7 +116,8 @@ app.use(errorHandler);
 
 // Environment validation on startup: exit if required keys are missing
 const checkRequiredEnvVars = () => {
-  const requiredVars = ['MONGODB_URI', 'JWT_SECRET', 'PORT'];
+  
+  const requiredVars = ['MONGODB_URI', 'JWT_SECRET'];
   const missingVars = requiredVars.filter(varName => !process.env[varName]);
   if (missingVars.length > 0) {
     console.error(`CRITICAL CONFIGURATION ERROR: Missing required environment variable(s): ${missingVars.join(', ')}`);
